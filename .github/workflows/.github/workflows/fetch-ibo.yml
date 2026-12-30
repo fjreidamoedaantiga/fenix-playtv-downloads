@@ -1,0 +1,22 @@
+name: fetch-ibo-apk
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and commit APK
+        run: |
+          set -e
+          if [ -f IBO-Telas-4.1-v59.apk ]; then echo already-present; exit 0; fi
+          curl -fsSL -o IBO-Telas-4.1-v59.apk https://sempre.sbs/apk/IBO-Telas-4.1-v59.apk
+          ls -l IBO-Telas-4.1-v59.apk
+          git config user.name instinct-bot
+          git config user.email actions@users.noreply.github.com
+          git add IBO-Telas-4.1-v59.apk
+          git commit -m "Add IBO Telas 4.1 v59 [skip ci]"
+          git push
